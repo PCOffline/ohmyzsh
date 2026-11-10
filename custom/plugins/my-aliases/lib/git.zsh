@@ -14,6 +14,13 @@ alias clc="last_commit | _clipboard_copy"
 alias gcf="git config"
 alias gcfg="git config --global"
 
+function gdmc() {
+  @doc "Three-way diff between master and current branch"
+  @git || return
+
+  gd origin/master...$(git_current_branch)
+}
+
 function glod() {
   @doc "Pull from develop branch"
   @git || return
@@ -86,6 +93,9 @@ function get_branch_interactive() {
     branch=${branch#$remotes_prefix}
     echo $branch
 }
+
+alias gbS=get_branch
+alias gbSi=get_branch_interactive
 
 function get_merged_branches() {
     @doc "List branches merged into target (defaults to current branch)" "[branch]"
