@@ -113,7 +113,7 @@ function portkill() {
   lsof -ti :$port | xargs kill
 }
 
-function cd_and_back() {
+function cd_prev() {
   @doc "cd into a directory and print the directory you left"
   @needs 1 "$@" || return
 
