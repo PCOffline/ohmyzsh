@@ -1,4 +1,4 @@
-alias cd="z"
+[[ -z $CLAUDECODE ]] && alias cd="z"
 alias nug="npm update -g"
 alias c="clear"
 alias ncui="npm-check-updates --format group --interactive"
