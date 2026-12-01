@@ -103,3 +103,22 @@ function validate_hash() {
 
     return 0
 }
+
+function portkill() {
+  @doc "Kills all processes that occupy a specified port"
+  @needs 1 "$@" || return
+
+  local port=$1
+
+  lsof -ti :$port | xargs kill
+}
+
+function cd_and_back() {
+  @doc "cd into a directory and print the directory you left"
+  @needs 1 "$@" || return
+
+  local old_pwd=$PWD
+  [[ ${old_pwd:A} == ${1:A} ]] && return 0   # already there, nothing to do
+  builtin cd -- "$1" || return
+  print -r -- "$old_pwd"
+}
