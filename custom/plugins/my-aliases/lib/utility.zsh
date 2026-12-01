@@ -1,4 +1,4 @@
-alias cd="z"
+[[ -z $CLAUDECODE ]] && alias cd="z"
 alias nug="npm update -g"
 alias c="clear"
 alias ncui="npm-check-updates --format group --interactive"
@@ -102,4 +102,13 @@ function validate_hash() {
     fi
 
     return 0
+}
+
+function portkill() {
+  @doc "Kills all processes that occupy a specified port"
+  @needs 1 "$@" || return
+
+  local port=$1
+
+  lsof -ti :$port | xargs kill
 }
