@@ -112,13 +112,3 @@ function portkill() {
 
   lsof -ti :$port | xargs kill
 }
-
-function cd_prev() {
-  @doc "cd into a directory and print the directory you left"
-  @needs 1 "$@" || return
-
-  local old_pwd=$PWD
-  [[ ${old_pwd:A} == ${1:A} ]] && return 0   # already there, nothing to do
-  builtin cd -- "$1" || return
-  print -r -- "$old_pwd"
-}
