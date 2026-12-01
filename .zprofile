@@ -65,5 +65,19 @@ case ":${PATH}:" in
   *) path=($PNPM_HOME $path) ;;
 esac
 
+# ── Android SDK ─────────────────────────────────────────────────────────────
+export ANDROID_HOME="$HOME/Android/Sdk"
+path=(
+  $ANDROID_HOME/cmdline-tools/latest/bin(N)
+  $ANDROID_HOME/platform-tools(N)
+  $path
+)
+
 # ── GPG_TTY ─────────────────────────────────────────────────────────────────
 [[ -n "$TTY" ]] && export GPG_TTY="$TTY"
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/home/user/google-cloud-sdk/path.zsh.inc' ]; then . '/home/user/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/home/user/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/user/google-cloud-sdk/completion.zsh.inc'; fi
