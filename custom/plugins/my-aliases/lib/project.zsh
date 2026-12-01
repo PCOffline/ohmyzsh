@@ -1,3 +1,8 @@
+function pleb() {
+  # subshell: the cd is undone automatically, even if yarn is interrupted
+  (z frontend>&2 && yarn "$@")
+}
+
 function yes() {
     @doc "Start a dev environment via yarn" "[env]"
     @needs 0 "$@" || return
