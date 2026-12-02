@@ -81,3 +81,6 @@ if [ -f '/home/user/google-cloud-sdk/path.zsh.inc' ]; then . '/home/user/google-
 
 # The next line enables shell command completion for gcloud.
 if [ -f '/home/user/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/user/google-cloud-sdk/completion.zsh.inc'; fi
+
+# ── SSH Agent ───────────────────────────────────────────────────────────────
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/openssh_agent"
