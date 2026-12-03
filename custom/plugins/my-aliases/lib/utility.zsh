@@ -85,7 +85,72 @@ function sfmt() {
     yarn prettier --write $dir
 }
 
-alias fal="alias | grep"
+function fal() {
+    @doc "Find aliases (by name or expansion) and functions (by name or @doc) matching a case-insensitive regex. -a: aliases only, -f: functions only, -p: include _private/@helper functions" "[-a|-f] [-p] <pattern>"
+    @needs 1 "$@" || return
+
+    local want_aliases=1 want_functions=1 want_private=0
+    while [[ $1 == -* ]]; do
+        case $1 in
+            -a) want_functions=0 ;;
+            -f) want_aliases=0 ;;
+            -p) want_private=1 ;;
+            --) shift; break ;;
+            *)  _fn_err "unknown option: $1"; return 1 ;;
+        esac
+        shift
+    done
+
+    if (( $# < 1 )); then
+        _fn_err "missing <pattern>"
+        return 1
+    fi
+
+    setopt local_options no_case_match
+    local pattern=$1 name value desc
+    local -a rows
+
+    # Aliases (regular and global): match on name or expansion
+    if (( want_aliases )); then
+        for name in ${(ok)aliases}; do
+            value=${aliases[$name]}
+            [[ $name =~ $pattern || $value =~ $pattern ]] || continue
+            rows+=("alias"$'\0'"$name"$'\0'"$value")
+        done
+        for name in ${(ok)galiases}; do
+            value=${galiases[$name]}
+            [[ $name =~ $pattern || $value =~ $pattern ]] || continue
+            rows+=("galias"$'\0'"$name"$'\0'"$value")
+        done
+    fi
+
+    # Functions: match on name or @doc description; skip _private/@helper ones unless -p
+    if (( want_functions )); then
+        for name in ${(ok)functions}; do
+            (( want_private )) || [[ $name != [_@]* ]] || continue
+            desc=""
+            [[ ${functions[$name]} =~ '@doc "([^"]*)"' ]] && desc=$match[1]
+            [[ $name =~ $pattern || $desc =~ $pattern ]] || continue
+            rows+=("func"$'\0'"$name"$'\0'"$desc")
+        done
+    fi
+
+    (( ${#rows} )) || return 1
+
+    # Align the name column
+    local row width=0
+    local -a parts
+    for row in $rows; do
+        parts=("${(@0)row}")
+        (( ${#parts[2]} > width )) && width=${#parts[2]}
+    done
+
+    for row in $rows; do
+        parts=("${(@0)row}")
+        printf "${_FN_DIM}%-6s${_FN_RESET} ${_FN_CYAN}%-${width}s${_FN_RESET}  %s\n" \
+            "${parts[1]}" "${parts[2]}" "${parts[3]}"
+    done
+}
 
 function validate_hash() {
     @doc "Validate a file's SHA-256 checksum against an expected hash" "<file> <expected_sha256>"
