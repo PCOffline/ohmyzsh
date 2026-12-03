@@ -1,26 +1,3 @@
-function pleb() {
-  # subshell: the cd is undone automatically, even if yarn is interrupted
-  (z frontend>&2 && yarn "$@")
-}
-
-function yes() {
-    @doc "Start a dev environment via yarn" "[env]"
-    @needs 0 "$@" || return
-
-    if [ $# -eq 0 ] ; then
-        yarn "start:devgrounds"
-    else
-        if [[ $1 =~ ^(dev0?)?([1-9])$ ]] ; then
-            yarn "start:dev0${match[2]}"
-        elif [[ $1 =~ ^(dev)?(1[1-5])$ ]] ; then
-            yarn "start:dev${match[2]}"
-        else
-            _fn_err "yes" "invalid environment: $1 (expected dev1-dev15)"
-            return 1
-        fi
-    fi
-}
-
 function opr() {
     @doc "Open a new Bitbucket pull request from the current branch"
     @needs 0 "$@" || return
